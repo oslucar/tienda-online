@@ -6,11 +6,11 @@ Aplicación web de comercio electrónico desarrollada con React, PHP y MySQL. Pe
 ## Capturas de pantalla
 
 - Página principal y catálogo de productos.
-![Página principal](capturas/Captura1.png)
+![Página principal](capturas/captura1.png)
 - Carrito de compra.
-![Carrito de compra](capturas/Captura2.png)
+![Carrito de compra](capturas/captura2.png)
 - Formulario de finalización de compra.
-![Pedido realizado](capturas/Captura3.png)
+![Pedido realizado](capturas/captura3.png)
 
 ## Tecnologías utilizadas
 
