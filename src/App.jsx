@@ -19,11 +19,12 @@ function App() {
     // Estado para guardar el criterio de precio
     const [precio, setPrecio] = useState("")
 
-    // Estado carrito
-    const [carritoAbierto, setCarritoAbierto] = useState(false) // false carrito cerrado
+   // Controla si el panel del carrito está abierto o cerrado
+    const [carritoAbierto, setCarritoAbierto] = useState(false) 
 
-    const [productosCarrito, setProductosCarrito] = useState(recuperarCarrito) // se ejecuta la función y se recuperan los productos 
-    // del carrito y se actualiza el estado de productosCarrito
+    // Inicializamos el carrito recuperando los datos guardados.
+    const [productosCarrito, setProductosCarrito] = useState(recuperarCarrito) 
+
 
     // Ejecutar la petición cuando se carga el componente
     useEffect(() => {
@@ -40,24 +41,12 @@ function App() {
 
     }, [])
 
-    // Guardamos los productos del carrito en localstorage
+    // Guardamos el carrito en localStorage cada vez que cambia.
     useEffect(() => {
         localStorage.setItem("productos", JSON.stringify(productosCarrito))
-    }, [productosCarrito]) // convertimos el array de objeto a json localstorage solo admite texto
+    }, [productosCarrito]) 
 
-    /*. En el primer renderizado se vuelven a guardar los mismos productos que acabamos de recuperar.
-
-            El flujo es:
-            1. useState(recuperarCarrito) recupera los productos de localStorage.
-            2. React inicializa productosCarrito con esos productos.
-            3. Se renderiza App.
-            4. Se ejecuta el useEffect y vuelve a guardar esos mismos productos.
-            No se pierden ni se duplican: simplemente hacemos una escritura innecesaria en ese primer momento.
-
-            Después, el efecto sí resulta útil porque guarda los cambios cuando añadimos o quitamos productos.*/
-
-
-    // Recuperamos los productos del localstorage
+    // Recuperamos los productos guardados en localStorage
     function recuperarCarrito() {
         const carritoGuardado = localStorage.getItem("productos")
 
@@ -65,26 +54,15 @@ function App() {
             return JSON.parse(carritoGuardado)
         }
 
-        return [] // si no hay productos guardados todavia en localstorage
-        // no entramos en el if y devolvemos un array vacio
+        return [] 
     }
 
 
     return (
-        <Routes>
-            {/*Routes es el componente de React Router que agrupa las distintas rutas de nuestra aplicación
-               y se encarga de seleccionar cuál debe mostrarse según la URL actual*/}
+        <Routes> {/* Definimos las rutas de la aplicación */}           
 
-            <Route path="/" element={ // Esta ruta te lleva a la tienda
-           /*
-                path="/" indica la URL que utilizaremos: http://localhost:5173/
-
-                element={...} indica qué contenido se debe renderizar.
-
-                En este caso estamos escribiendo directamente el JSX dentro de element.
-                Es decir, React Router renderiza ese <div> con todo su contenido
-                cuando entramos en la página principal.
-            */
+            <Route path="/" element={ 
+         
                 <div>
 
                     <Header abrirCarrito={() => setCarritoAbierto(!carritoAbierto)} />
@@ -117,8 +95,8 @@ function App() {
                                     } // el último 2500 entra cuando no haya categoría seleccionada
                                     value={precio}
                                     onChange={(e) => setPrecio(e.target.value)}
-                                />{/*el valor de un <input type="range"> llega como texto (string), aunque represente
-                         un número*/}
+                                />{/*el valor de un <input type="range"> llega como texto (string), aunque
+                                     represente un número*/}
                             </div>
 
                             {/* Selector de categorías */}
@@ -151,19 +129,7 @@ function App() {
             } />
           
             <Route path="/finalizar-compra" element={<FinalizarCompra productosCarrito={productosCarrito} />} />            
-            {/* Esta ruta te lleva a finalizar la compra
-
-                /finalizar-compra muestra el componente FinalizarCompra.
-
-                path="/finalizar-compra" -> define la ruta que queremos utilizar.
-                Podemos poner el nombre que queramos.
-
-                http://localhost:5173/finalizar-compra -> es la URL que utilizaremos
-                para acceder a esa página.
-
-                React Router asocia esa URL con el componente que queremos mostrar.
-            */}
-
+         
         </Routes>
     )
 

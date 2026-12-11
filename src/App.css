@@ -16,18 +16,14 @@
 
 /* Nombre de la tienda */
 .header h1 {
-    margin: 0;
-    /*los navegadores aplican márgenes predeterminados a los encabezados h1. Por
-                 defecto suelen tener margen arriba y abajo. Al poner margin: 0, eliminamos
-                 esos márgenes y tenemos un control total sobre su posición.*/
+    margin: 0; 
     font-size: 26px;
 }
 
 /* Enlaces */
 .header nav a {
     color: white;
-    text-decoration: none;
-    /*para quitar el subrayado*/
+    text-decoration: none;   
     font-size: 16px;
 }
 
@@ -35,7 +31,7 @@
     color: #ff9800;
 }
 
-/*Contenedor titulos*/
+/* Contenedor titulos */
 .titulos {
     max-width: 1400px;
     margin: 20px auto;
@@ -48,16 +44,11 @@
 
 /* Contenedor de todos los productos */
 .productos-container {
-    display: grid;
-    /*activa el sistema de cuadrícula.*/
-    grid-template-columns: repeat(4, 1fr);
-    /*crea cuatro columnas del mismo tamaño*/
+    display: grid;  
+    grid-template-columns: repeat(4, 1fr);   
     gap: 20px;
-
-    max-width: 1400px;
-    /*evita que se estire demasiado en pantallas grandes.*/
-    margin: 30px auto;
-    /*deja 30 píxeles arriba y abajo y centra horizontalmente el contenedor.*/
+    max-width: 1400px;   
+    margin: 30px auto;    
 }
 
 /* Tarjeta individual */
@@ -69,13 +60,11 @@
     padding: 15px;
     text-align: center;
     background-color: white;
-    margin-top: auto;
-    /*ajusta automáticamente el alto*/
+    margin-top: auto;   
 }
 
 .producto button {
-    margin-top: auto;
-    /*ajusta automáticamente el alto*/
+    margin-top: auto;  
     align-self: center;
     width: auto;
 }
@@ -84,8 +73,7 @@
 .producto img {
     width: 100%;
     height: 180px;
-    object-fit: contain;
-    /*adapta la imagen sin deformarla.*/
+    object-fit: contain;   
 }
 
 /* Nombre del producto */
@@ -112,14 +100,8 @@
 }
 
 .carrito-productos {
-    max-height: 82vh;/* Establece el límite máximo de altura de la zona de productos.
-
-                        Mientras los productos ocupen menos del 80 % de la altura
-                        de la pantalla, no aparece el scroll.
-                        Cuando superen ese límite, podremos desplazarnos por ellos. */
-
-    overflow-y: auto; /* Muestra automáticamente el scroll vertical cuando
-                         el contenido supera la altura disponible. */
+    max-height: 82vh;
+    overflow-y: auto; /* Permite desplazarse cuando hay muchos productos */                         
     text-align: center;
 }
 
@@ -138,7 +120,7 @@
 .botones-cantidad {
     display: flex;
     gap: 10px;
-    justify-content: center; /*centra horizontalmente*/
+    justify-content: center; 
 }
 
 .boton-accion {
@@ -153,62 +135,8 @@
 .boton-comprar {
     background-color: #f37f20;
     display: flex;
-    align-items: center; /*centra verticalmente*/
+    align-items: center; 
     gap: 8px;
     height: 28px;
 }
 
-/*
-### Diferencia entre `content-box` y `border-box`
-
-La propiedad `box-sizing` determina cómo calcula el navegador el tamaño total de un
-elemento, teniendo en cuenta el contenido, el padding y los bordes.
-
-1. `content-box` (valor por defecto)
-
-    - El ancho establecido (`width`) corresponde únicamente al contenido.
-    - El `padding` y los bordes se SUMAN al ancho establecido.
-    - Por tanto, el tamaño total del contenedor será mayor.
-
-Ejemplo:
-
-.contenedor {
-    width: 300px;
-    padding: 20px; por cada lado
-    box-sizing: content-box;
-}
-
-Ancho total: 340 px (300 + 40 de padding).
-
-2. `border-box`
-
-    - El ancho establecido (`width`) incluye el contenido, el padding y los bordes.
-    - El `padding` y los bordes quedan INCORPORADOS dentro del ancho establecido.
-    - Por tanto, el tamaño total del contenedor será el indicado en `width`.
-
-Ejemplo:
-
-.contenedor {
-    width: 300px;
-    padding: 20px; por cada lado
-    box-sizing: border-box;
-}
-
-Ancho total: 300 px
-contendio 260px (300 - 40)
-
-IMPORTANTE:
-
-La propiedad css `box-sizing` puede tener dos valores content-box o border-box y NO impide
-que un contenedor crezca cuando aumenta su contenido.
-
-Si el contenido necesita más altura, ambos contenedores pueden crecer verticalmente, siempre
-que no tengan una altura fija (`height`).
-
-Conclusión:
-
-- `content-box`: el padding se suma al ancho establecido.
-- `border-box`: el padding se incluye dentro del ancho establecido.
-
-La diferencia está en cómo se calcula el tamaño del contenedor, no en su capacidad para crecer.
-*/

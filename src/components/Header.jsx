@@ -1,5 +1,4 @@
-import { ShoppingCart } from 'lucide-react' // biblioteca de iconos para React y requiere de instalación
-                                            // dentro del proeyecto -> npm install lucide-react
+import { ShoppingCart } from 'lucide-react' // Icono del carrito
 
 function Header({ abrirCarrito }) {
 
@@ -11,11 +10,8 @@ function Header({ abrirCarrito }) {
             <nav>
                 <a
                     href="#"
-                    onClick={ abrirCarrito }  // abrirCarrito es setCarritoAbierto(!carritoAbierto)
-                    aria-label="Abrir carrito" /* arial-label="Abrir carrito" :
-                                                    - No modifica el aspecto visual.
-                                                    - No interviene en la lógica de React.
-                                                    - Ayuda a las personas que utilizan lectores de pantalla.*/
+                    onClick={ abrirCarrito }  
+                    aria-label="Abrir carrito" // Texto accesible para lectores de pantalla
                 >
                     <ShoppingCart size={26} />
                 </a>

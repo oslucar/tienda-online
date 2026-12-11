@@ -5,27 +5,22 @@ import { CheckCircle } from "lucide-react"
 
 function FinalizarCompra({ productosCarrito }) {
 
-    // Formulario de forma controlada
+    // Estados para controlar los campos del formulario
     const [nombre, setNombre] = useState("")
     const [apellidos, setApellidos] = useState("")
     const [email, setEmail] = useState("")
     const [direccion, setDireccion] = useState("")
 
-    // para confirmar que la operacion se ha realizado con exito
+    // Mensaje de confirmación del pedido
     const [mensaje, setMensaje] = useState("")
 
     const navigate = useNavigate()
 
     function enviarFormulario(event) {
-        event.preventDefault()  // Evita el comportamiento predeterminado del navegador
-        // al enviar el formulario: recargar la página, lo que
-        // provocaría la pérdida de los estados locales del componente.
+        event.preventDefault() // Evita que el navegador recargue la página.        
 
-
-        console.log("Nombre original:", JSON.stringify(nombre))
-        console.log("Nombre después de trim:", JSON.stringify(nombre.trim()))
-
-        // ------------ VALIDACIONES ------------------
+        //            ------------ VALIDACIONES --------------
+        // Comprobamos que los datos sean válidos y que el carrito no esté vacío
         if (
             nombre.trim() === "" ||
             apellidos.trim() === "" ||
@@ -34,17 +29,7 @@ function FinalizarCompra({ productosCarrito }) {
         ) {
             alert("Todos los campos son obligatorios")
             return
-        }
-        /*
-        Por ejemplo un usuario rellena el formulario así:
-        nombre = "   " 
-        apellidos = "García"
-        email = "garcia@gmail.com"
-        direccion = "Calle Mayor 10"
-
-        nombre.trim() elimina los espacios del principio y del final. En este
-        caso, devuelve "" (una cadena vacía).
-        */
+        }      
 
         if (productosCarrito.length === 0) {
             alert("El carrito está vacío")
@@ -52,52 +37,39 @@ function FinalizarCompra({ productosCarrito }) {
         }
         //---------------------------------------------
 
+        // Preparamos los datos del cliente
         const datosCliente = {
             nombre: nombre,
             apellidos: apellidos,
             email: email,
             direccion: direccion
-        } // Forma abreviada: const datosCliente = { nombre, apellidos, email, direccion }
-        // Las propiedades coinciden con los nombres de los campos que utilizamos en el formulario.
-        // También podríamos utilizar otros nombres, pero nos interesa que coincidan
-        // con las columnas de MySQL para facilitar el envío de los datos a PHP.       
+        }       
 
+        // Preparamos los productos incluidos en el pedido
         const detallesPedido = productosCarrito.map((producto) => ({
             producto_api_id: producto.id,
             nombre_producto: producto.title,
             imagen: producto.thumbnail,
             cantidad: producto.cantidad,
             precio: producto.price
-        }))/*
-                map() siempre recorre un array y devuelve uno nuevo.
-                A veces decidiremos guardarlo en una variable y otras no.
-
-                A veces lo utilizamos para renderizar elementos en React.
-                Otras veces, para crear un nuevo array con los datos
-                transformados o con otra estructura.
-            */
-
-        // producto_api_id, nombre_producto, imagen, cantidad y precio
-        // son nombres que hemos elegido nosotros   
-
-        // reunimos en un único objeto los datos que se van a enviar después al PHP.
+        }))
+      
+        // Reunimos los datos del cliente y los productos en un único objeto
         const pedido = {
             datosCliente: datosCliente,
             detallesPedido: detallesPedido
-        }
+        }      
 
-        console.log(pedido)
-
+        // Enviamos el pedido al backend mediante una petición POST
         fetch("http://localhost/tienda-online/backend/api/crear_pedido.php", {
             method: "POST",
             headers: {
-                "Content-Type": "application/json" // indicamos al servidor qué formato de datos estamos enviando.
+                "Content-Type": "application/json" 
             },
-            body: JSON.stringify(pedido) // convierte el objeto JavaScript en una cadena JSON
+            body: JSON.stringify(pedido) 
         })
             .then(respuesta => respuesta.text())
-            .then(datos => {
-                console.log("Respuesta de PHP:", datos);
+            .then(datos => {              
                 setMensaje("¡Pedido realizado correctamente!")
             })
             .catch(error => {
@@ -159,7 +131,7 @@ function FinalizarCompra({ productosCarrito }) {
                         <CheckCircle size={20} />
                         {mensaje}
                     </p>
-                )} {/*Renderizado condicional comprueba si mensaje es diferente de una cadena vacía.*/}
+                )} 
 
             </form>
 
